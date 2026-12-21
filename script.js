@@ -107,44 +107,6 @@ star.position.y = 3.35;
 tree.add(star);
 
 
-const decorationColors = [
-    0xff4545,
-    0xffd447,
-    0x4ca6ff,
-    0xff82b8
-];
-
-const decorationRows = [
-    { y: 0.15, radius: 1.21, count: 8 },
-    { y: 0.95, radius: 1.07, count: 8 },
-    { y: 1.75, radius: 0.83, count: 7 },
-    { y: 2.45, radius: 0.43, count: 6 }
-];
-
-decorationRows.forEach((row, rowIndex) => {
-    for (let i = 0; i < row.count; i++) {
-
-        const angle =
-            (i / row.count) * Math.PI * 2 + rowIndex * 0.25;
-
-        const x = Math.cos(angle) * row.radius;
-        const z = Math.sin(angle) * row.radius;
-
-        const geometry = new THREE.SphereGeometry(0.13, 16, 12);
-
-        const material = new THREE.MeshStandardMaterial({
-            color: decorationColors[i % decorationColors.length],
-            metalness: 0.3,
-            roughness: 0.25
-        });
-
-        const ornament = new THREE.Mesh(geometry, material);
-
-        ornament.position.set(x, row.y, z);
-
-        tree.add(ornament);
-    }
-});
 
 
 const platformGeometry = new THREE.CylinderGeometry(
@@ -194,6 +156,89 @@ controls.minDistance = 4.5;
 controls.maxDistance = 11;
 controls.maxPolarAngle = Math.PI / 2;
 
+let selectedColor = 0xff4545;
+
+const colorButtons = document.querySelectorAll(".color-option");
+
+colorButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        selectedColor = Number(
+            button.dataset.color.replace("#", "0x")
+        );
+
+        colorButtons.forEach(btn => {
+            btn.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+    });
+});
+
+renderer.domElement.addEventListener("pointerdown", event => {
+    pointerStart = {
+        x: event.clientX,
+        y: event.clientY
+    };
+});
+
+renderer.domElement.addEventListener("pointerup", event => {
+    if (!pointerStart) return;
+
+    const distance = Math.hypot(
+        event.clientX - pointerStart.x,
+        event.clientY - pointerStart.y
+    );
+
+    pointerStart = null;
+
+    if (distance > 5) return;
+
+    const rect = renderer.domElement.getBoundingClientRect();
+
+    pointer.x = (
+        (event.clientX - rect.left) / rect.width
+    ) * 2 - 1;
+
+    pointer.y = -(
+        (event.clientY - rect.top) / rect.height
+    ) * 2 + 1;
+
+    raycaster.setFromCamera(pointer, camera);
+
+    const hits = raycaster.intersectObjects(treeSurfaceMeshes);
+
+    if (hits.length === 0) return;
+
+    const hit = hits[0];
+
+    const normal = hit.face.normal.clone()
+        .transformDirection(hit.object.matrixWorld);
+
+    const worldPosition = hit.point.clone()
+        .add(normal.multiplyScalar(0.14));
+
+    const localPosition = tree.worldToLocal(worldPosition);
+
+     const geometry = new THREE.SphereGeometry(0.13, 16, 12);
+
+    const material = new THREE.MeshStandardMaterial({
+        color: selectedColor,
+        metalness: 0.3,
+        roughness: 0.25
+    });
+
+    const ornament = new THREE.Mesh(geometry, material);
+
+    ornament.position.copy(localPosition);
+
+    tree.add(ornament);
+});
+
+// Raycaster for detecting tree clicks
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+let pointerStart = null;
 
 function resizeScene() {
     const width = container.clientWidth;
