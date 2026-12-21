@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,18 +6,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Decorate My Tree</title>
     <link rel="stylesheet" href="main.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        }
+    }
+    </script>
 </head>
 <body>
+
     <main>
         <header>
             <p class="eyebrow">A LITTLE CHRISTMAS MAGIC</p>
             <h1>Decorate My Tree</h1>
-            <p>Drag to rotate the tree. Scroll to zoom in and zoom out!</p>
         </header>
+
         <section class="scene-wrapper">
             <div id="scene"></div>
         </section>
+
+        <section class="decorator-controls">
+            <h2>Choose your ornament</h2>
+
+            <div class="color-options">
+                <button class="color-option selected" data-color="#ff4545" style="background: #ff4545;" aria-label="Red"></button>
+                <button class="color-option" data-color="#ffd447" style="background: #ffd447;" aria-label="Yellow"></button>
+                <button class="color-option" data-color="#4ca6ff" style="background: #4ca6ff;" aria-label="Blue"></button>
+                <button class="color-option" data-color="#ff82b8" style="background: #ff82b8;" aria-label="Pink"></button>
+            </div>
+        </section>
     </main>
+
     <script type="module" src="script.js"></script>
 </body>
 </html>

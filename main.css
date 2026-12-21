@@ -50,3 +50,44 @@ header p:last-child {
     width: 100%;
     height: 600px;
 }
+
+
+.decorator-controls {
+    text-align: center;
+    padding: 25px 20px 40px;
+}
+
+.decorator-controls h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.color-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.color-option {
+    width: 38px;
+    height: 38px;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.color-option:hover {
+    transform: scale(1.15);
+}
+
+.color-option.selected {
+    border-color: white;
+    outline: 2px solid #d6b879;
+}
+
+.decorator-controls p {
+    color: #b8c4c5;
+    font-size: 14px;
+}
