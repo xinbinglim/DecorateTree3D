@@ -91,3 +91,57 @@ header p:last-child {
     color: #b8c4c5;
     font-size: 14px;
 }
+
+.message-form {
+    width: 100%;
+    max-width: 420px;
+    margin: 24px auto 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.message-form input,
+.message-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: #17282b;
+    color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #405a53;
+    outline: none;
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.message-form input {
+    height: 50px
+}
+
+.message-form textare {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.message-form input::placeholder,
+.message-form textarea::placeholder {
+    color: #91a5a0;
+}
+
+.message-form input:focus,
+.message-form textarea:focus {
+    border-color: #d6b879;
+    box-shadow: 0 0 0 3px rgba(214, 184, 121, 0.12);
+}
+
+.message-form input:hover,
+.message-form textarea:hover {
+    border-color: #789087;
+}
+
+@media(max-width: 660px) {
+    .message-form {
+        max-width: 100%;
+    }
+}
