@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 * {
     margin: 0;
     padding: 0;
@@ -144,4 +145,152 @@ header p:last-child {
     .message-form {
         max-width: 100%;
     }
+=======
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #101b20;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    width: 100%;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    color: #d6b879;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 48px);
+}
+
+header p:last-child {
+    color: #b8c4c5;
+    font-size: 14px;
+}
+
+.scene-wrapper {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 20px;
+    background: radial-gradient(circle, #29443e, #101b20 75%);
+}
+
+#scene {
+    width: 100%;
+    height: 600px;
+}
+
+
+.decorator-controls {
+    text-align: center;
+    padding: 25px 20px 40px;
+}
+
+.decorator-controls h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.color-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.color-option {
+    width: 38px;
+    height: 38px;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.color-option:hover {
+    transform: scale(1.15);
+}
+
+.color-option.selected {
+    border-color: white;
+    outline: 2px solid #d6b879;
+}
+
+.decorator-controls p {
+    color: #b8c4c5;
+    font-size: 14px;
+}
+
+.message-form {
+    width: 100%;
+    max-width: 420px;
+    margin: 24px auto 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.message-form input,
+.message-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: #17282b;
+    color: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #405a53;
+    outline: none;
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.message-form input {
+    height: 50px
+}
+
+.message-form textare {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.message-form input::placeholder,
+.message-form textarea::placeholder {
+    color: #91a5a0;
+}
+
+.message-form input:focus,
+.message-form textarea:focus {
+    border-color: #d6b879;
+    box-shadow: 0 0 0 3px rgba(214, 184, 121, 0.12);
+}
+
+.message-form input:hover,
+.message-form textarea:hover {
+    border-color: #789087;
+}
+
+@media(max-width: 660px) {
+    .message-form {
+        max-width: 100%;
+    }
+>>>>>>> 28487fd7ff526ca6cd66467cbef51a0c543144ca
 }
