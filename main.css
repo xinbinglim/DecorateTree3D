@@ -1,3 +1,15 @@
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #17152b;
+}
+
+canvas {
+    display: block;
+}
+   }
+=======
 * {
     margin: 0;
     padding: 0;
@@ -144,4 +156,5 @@ header p:last-child {
     .message-form {
         max-width: 100%;
     }
+>>>>>>> 28487fd7ff526ca6cd66467cbef51a0c543144ca
 }
