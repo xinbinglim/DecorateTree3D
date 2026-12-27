@@ -123,6 +123,7 @@ ground.receiveShadow = true;
 scene.add(ground);
 
 const controls = new OrbitControls(camera, renderer.domElement);
+renderer.domElement.style.touchAction = 'pan-y';
 
 controls.enableDamping = true;
 controls.dampingFactor = 0.05;
