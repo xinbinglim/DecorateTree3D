@@ -151,4 +151,12 @@ header p:last-child {
         max-width: 100%;
     }
 
+    #scene {
+        height: 55vh;
+    }
+
+    main {
+        padding: 24px 16px;
+    }
+
 }
