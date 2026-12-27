@@ -1,9 +1,4 @@
 
-body {
-    margin: 0;
-    overflow: hidden;
-    background: #17152b;
-}
 
 canvas {
     display: block;
@@ -129,7 +124,7 @@ header p:last-child {
     height: 50px
 }
 
-.message-form textare {
+.message-form textarea {
     min-height: 110px;
     resize: vertical;
     line-height: 1.6;
